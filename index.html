@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi Lời Tâm Sự 💙</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    :root {
+      --blue-1: #061b3a;
+      --blue-2: #0b3b80;
+      --blue-3: #16b8ff;
+      --blue-4: #7ee3ff;
+      --white: #f4fbff;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(22, 184, 255, 0.45), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(126, 227, 255, 0.28), transparent 32%),
+        radial-gradient(circle at 50% 95%, rgba(44, 101, 255, 0.28), transparent 34%),
+        linear-gradient(135deg, #020817 0%, #061b3a 48%, #031023 100%);
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(22, 184, 255, 0.18);
+      filter: blur(70px);
+      animation: floatLight 7s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -140px;
+      left: -120px;
+    }
+
+    body::after {
+      right: -130px;
+      bottom: -150px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatLight {
+      from { transform: translate(0, 0) scale(1); opacity: 0.5; }
+      to { transform: translate(40px, 35px) scale(1.18); opacity: 0.95; }
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 16px rgba(126, 227, 255, 0.9);
+      animation: starFloat linear infinite;
+    }
+
+    @keyframes starFloat {
+      from { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      to { transform: translateY(-15vh) scale(1.25); opacity: 0; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(94vw, 760px);
+      padding: clamp(24px, 6vw, 48px);
+      border-radius: 34px;
+      background: rgba(4, 23, 55, 0.58);
+      border: 1px solid rgba(126, 227, 255, 0.28);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08) inset,
+        0 30px 90px rgba(0, 0, 0, 0.42),
+        0 0 50px rgba(22, 184, 255, 0.22);
+      backdrop-filter: blur(22px);
+      text-align: center;
+      animation: cardIn 1s cubic-bezier(.18,.89,.32,1.28) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(50px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(22, 184, 255, 0.16);
+      border: 1px solid rgba(126, 227, 255, 0.38);
+      color: #c9f4ff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+      animation: glowBadge 2.4s ease-in-out infinite;
+    }
+
+    @keyframes glowBadge {
+      0%, 100% { box-shadow: 0 0 12px rgba(22,184,255,0.2); }
+      50% { box-shadow: 0 0 24px rgba(22,184,255,0.55); }
+    }
+
+    h1 {
+      font-size: clamp(30px, 7vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      text-shadow: 0 0 22px rgba(22, 184, 255, 0.8);
+    }
+
+    .highlight {
+      color: #7ee3ff;
+      text-shadow: 0 0 18px rgba(126, 227, 255, 1);
+    }
+
+    .desc {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: rgba(244, 251, 255, 0.82);
+      font-size: clamp(16px, 4vw, 21px);
+      line-height: 1.65;
+    }
+
+    .buttons {
+      position: relative;
+      height: 110px;
+      width: min(94vw, 460px);
+      margin: 0 auto;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 999px;
+      color: white;
+      font-weight: 900;
+      font-size: 18px;
+      padding: 16px 36px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    #yesBtn {
+      position: absolute;
+      left: 30px;
+      top: 24px;
+      background: linear-gradient(135deg, #0099ff, #16d8ff, #85ecff);
+      color: #00162b;
+      box-shadow: 0 15px 35px rgba(22, 184, 255, 0.48);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-5px) scale(1.08);
+      box-shadow: 0 24px 48px rgba(22, 184, 255, 0.72);
+    }
+
+    #noBtn {
+      position: absolute;
+      right: 30px;
+      top: 24px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.28);
+    }
+
+    .form-page {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(126, 227, 255, 0.4), transparent 32%),
+        linear-gradient(135deg, rgba(2,8,23,0.92), rgba(6,27,58,0.96));
+      backdrop-filter: blur(16px);
+    }
+
+    .form-page.show {
+      display: grid;
+      animation: formShow 0.65s ease both;
+    }
+
+    @keyframes formShow {
+      from { opacity: 0; transform: scale(1.08); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .form-box {
+      width: min(94vw, 760px);
+      padding: clamp(24px, 6vw, 42px);
+      border-radius: 32px;
+      background: rgba(4, 23, 55, 0.72);
+      border: 1px solid rgba(126, 227, 255, 0.34);
+      box-shadow: 0 28px 90px rgba(0,0,0,0.52), 0 0 45px rgba(22,184,255,0.24);
+      animation: slideUp 0.75s cubic-bezier(.18,.89,.32,1.28) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(70px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-box h2 {
+      text-align: center;
+      font-size: clamp(26px, 6vw, 46px);
+      margin-bottom: 12px;
+      color: #bff5ff;
+      text-shadow: 0 0 20px rgba(126, 227, 255, 0.8);
+    }
+
+    .form-box p {
+      text-align: center;
+      color: rgba(244, 251, 255, 0.78);
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      border: 1px solid rgba(126, 227, 255, 0.35);
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 17px;
+      line-height: 1.6;
+      outline: none;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.18);
+    }
+
+    textarea::placeholder {
+      color: rgba(255,255,255,0.52);
+    }
+
+    textarea:focus {
+      border-color: #7ee3ff;
+      box-shadow: 0 0 0 4px rgba(22,184,255,0.16), inset 0 0 24px rgba(0,0,0,0.18);
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    #sendBtn {
+      background: linear-gradient(135deg, #00a2ff, #52ddff, #b7f7ff);
+      color: #00162b;
+      box-shadow: 0 15px 38px rgba(22,184,255,0.48);
+    }
+
+    #closeBtn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
+    }
+
+    .success-page {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 30;
+      background:
+        radial-gradient(circle at center, rgba(126,227,255,0.55), transparent 34%),
+        linear-gradient(135deg, #031023, #0b3b80 50%, #061b3a);
+    }
+
+    .success-page.show {
+      display: grid;
+      animation: formShow 0.65s ease both;
+    }
+
+    .success-card {
+      width: min(94vw, 680px);
+      padding: 42px 24px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.38);
+      animation: happy 1.6s ease-in-out infinite;
+    }
+
+    @keyframes happy {
+      0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+      50% { transform: translateY(-12px) rotate(0.4deg); }
+    }
+
+    .success-card h2 {
+      font-size: clamp(34px, 9vw, 70px);
+      margin-bottom: 12px;
+      text-shadow: 0 0 24px rgba(255,255,255,0.9);
+    }
+
+    .success-card p {
+      font-size: clamp(18px, 5vw, 28px);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .bubble {
+      position: fixed;
+      bottom: -30px;
+      border-radius: 50%;
+      background: rgba(126, 227, 255, 0.42);
+      box-shadow: 0 0 20px rgba(126, 227, 255, 0.75);
+      pointer-events: none;
+      animation: bubbleUp linear forwards;
+      z-index: 25;
+    }
+
+    @keyframes bubbleUp {
+      to { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 12px;
+      text-align: center;
+      color: #bff5ff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 520px) {
+      .buttons { height: 118px; }
+      #yesBtn { left: 12px; }
+      #noBtn { right: 12px; }
+      button { font-size: 16px; padding: 14px 27px; }
+      textarea { min-height: 190px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <main class="app">
+    <section class="card">
+      <div class="badge">PHUCMAX CHÀO VỢIU</div>
+      <h1>Vợ iu, hãy viết những chuyện <span class="highlight">khó chịu trong lòng</span> vào đây nha</h1>
+      <p class="desc">
+        Có chuyện gì buồn, khó nói hay mệt mỏi thì cứ nói ra. Anh để chỗ này cho em trút hết, không cần phải giữ trong lòng nữa.
+      </p>
+
+      <div class="buttons">
+        <button id="yesBtn">Có </button>
+        <button id="noBtn">Không </button>
+      </div>
+    </section>
+  </main>
+
+  <section class="form-page" id="formPage">
+    <div class="form-box">
+      <h2>Viết hết ra đây nha 💌</h2>
+      <p>Em cứ ghi tất cả những điều đang làm em khó chịu. Bấm gửi là lời tâm sự sẽ được gửi về Discord.</p>
+      <textarea id="messageInput" placeholder="Ví dụ: Hôm nay em cảm thấy... anh lắng nghe em nè "></textarea>
+      <div class="submit-row">
+        <button id="sendBtn">Gửi tâm sự </button>
+        <button id="closeBtn">Đóng lại</button>
+      </div>
+      <div class="status" id="statusText"></div>
+    </div>
+  </section>
+
+  <section class="success-page" id="successPage">
+    <div class="success-card">
+      <h2>Đã gửi rồi nha </h2>
+      <p>Anh nhận được lời tâm sự của em rồi.<br>Anh sẽ đọc thật kỹ và thương em nhiều hơn ✨</p>
+    </div>
+  </section>
+
+  <script>
+    // DÁN WEBHOOK DISCORD CỦA MÀY VÀO ĐÂY.
+    // Ví dụ: const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/xxxx/yyyy";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1474805932507795476/eFa__leT-YvxhU3xifAP_JhaYEU_T9jQP92QP7xfcixX9S7Bz5lQpYdgc3akWrrRJsd7";
+
+    const stars = document.getElementById('stars');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const formPage = document.getElementById('formPage');
+    const successPage = document.getElementById('successPage');
+    const closeBtn = document.getElementById('closeBtn');
+    const sendBtn = document.getElementById('sendBtn');
+    const messageInput = document.getElementById('messageInput');
+    const statusText = document.getElementById('statusText');
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createStars() {
+      const amount = window.innerWidth < 520 ? 46 : 90;
+      stars.innerHTML = '';
+      for (let i = 0; i < amount; i++) {
+        const star = document.createElement('span');
+        star.className = 'star';
+        const size = random(2, 6);
+        star.style.left = random(0, 100) + 'vw';
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.animationDuration = random(5, 13) + 's';
+        star.style.animationDelay = random(-12, 0) + 's';
+        star.style.opacity = random(0.35, 1);
+        stars.appendChild(star);
+      }
+    }
+
+    function moveNoButton() {
+      const padding = 14;
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+      const maxX = window.innerWidth - btnW - padding;
+      const maxY = window.innerHeight - btnH - padding;
+      const minY = 70;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = random(padding, maxX) + 'px';
+      noBtn.style.top = random(minY, maxY) + 'px';
+      noBtn.style.right = 'auto';
+      noBtn.style.zIndex = '40';
+      noBtn.style.transform = `rotate(${random(-22, 22)}deg) scale(${random(0.9, 1.12)})`;
+      noBtn.style.boxShadow = `0 0 ${random(18, 35)}px rgba(126, 227, 255, 0.45)`;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    yesBtn.addEventListener('click', () => {
+      formPage.classList.add('show');
+      setTimeout(() => messageInput.focus(), 400);
+    });
+
+    closeBtn.addEventListener('click', () => {
+      formPage.classList.remove('show');
+      statusText.textContent = '';
+    });
+
+    function createBubble() {
+      const bubble = document.createElement('span');
+      bubble.className = 'bubble';
+      const size = random(8, 28);
+      bubble.style.width = size + 'px';
+      bubble.style.height = size + 'px';
+      bubble.style.left = random(0, 100) + 'vw';
+      bubble.style.animationDuration = random(2.8, 6) + 's';
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 6500);
+    }
+
+    async function sendToDiscord(message) {
+      if (!DISCORD_WEBHOOK_URL) {
+        throw new Error('Chưa dán webhook Discord vào biến DISCORD_WEBHOOK_URL.');
+      }
+
+      const payload = {
+        username: 'PHUCMAX Tâm Sự Bot',
+        avatar_url: 'https://cdn-icons-png.flaticon.com/512/4712/4712109.png',
+        embeds: [
+          {
+            title: '💙 Có lời tâm sự mới',
+            description: message,
+            color: 58111,
+            fields: [
+              { name: 'Thời gian', value: new Date().toLocaleString('vi-VN'), inline: true },
+              { name: 'Thiết bị', value: navigator.userAgent.slice(0, 900), inline: false }
+            ],
+            footer: { text: 'Gửi từ website tâm sự PHUCMAX' }
+          }
+        ]
+      };
+
+      const res = await fetch(DISCORD_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        throw new Error('Discord trả lỗi: ' + res.status);
+      }
+    }
+
+    sendBtn.addEventListener('click', async () => {
+      const message = messageInput.value.trim();
+
+      if (!message) {
+        statusText.textContent = 'Nhập lời tâm sự trước đã nha 💙';
+        messageInput.focus();
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Đang gửi...';
+      statusText.textContent = 'Đang gửi lời tâm sự về Discord...';
+
+      try {
+        await sendToDiscord(message);
+        formPage.classList.remove('show');
+        successPage.classList.add('show');
+        setInterval(createBubble, 90);
+      } catch (err) {
+        statusText.textContent = err.message;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Gửi tâm sự 💙';
+      }
+    });
+
+    createStars();
+    window.addEventListener('resize', createStars);
+  </script>
+</body>
+</html>
